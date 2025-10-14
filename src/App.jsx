@@ -8,29 +8,36 @@ const Part = ({ name, exercises }) => {
 const Content = ({ parts, exercises }) => {
   return (
    <div>
-      <Part name={parts[0]} exercises={exercises[0]} />
-      <Part name={parts[1]} exercises={exercises[1]} />
-      <Part name={parts[2]} exercises={exercises[2]} />
+      <Part name={parts.part1.name} exercises={parts.part1.exercises} />
+      <Part name={parts.part2.name} exercises={parts.part2.exercises} />
+      <Part name={parts.part3.name} exercises={parts.part3.exercises} />
     </div>
   )
 }
 
 const Total = ({ exercises }) => {
-  return <p>Number of exercises {exercises[0] + exercises[1] + exercises[2]}</p>
+  return <p>Number of exercises {parts.part1.exercises + parts.part2.exercises + parts.part2.exercises}</p>
 }
 
 const App = () => {
   const course = 'Half Stack application development'
-  const parts = [
-    'Fundamentals of React',
-    'Using props to pass data',
-    'State of a component',
-  ]
-  const exercises = [10, 7, 14]
+  const part1 = {
+    name: 'Fundamentals of React',
+    exercises: 10
+  }
+  const part2 = {
+    name: 'Using props to pass data',
+    exercises: 7
+  }
+  const part3 = {
+    name: 'State of a component',
+    exercises: 14
+  }
+  const parts = {part1,part2,part3}
 
   return (
     <div>
-      <Header course={course} />
+      <Header course />
       <Content parts={parts} exercises={exercises} />
       <Total exercises={exercises} />
     </div>
