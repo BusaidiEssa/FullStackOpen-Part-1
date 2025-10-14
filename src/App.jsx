@@ -5,7 +5,7 @@ const Part = ({ name, exercises }) => {
   return <p>{name} {exercises}</p>
 }
 
-const Content = ({ parts, exercises }) => {
+const Content = ({ parts}) => {
   return (
    <div>
       <Part name={parts.part1.name} exercises={parts.part1.exercises} />
@@ -15,7 +15,7 @@ const Content = ({ parts, exercises }) => {
   )
 }
 
-const Total = ({ exercises }) => {
+const Total = ({ parts }) => {
   return <p>Number of exercises {parts.part1.exercises + parts.part2.exercises + parts.part2.exercises}</p>
 }
 
@@ -37,9 +37,9 @@ const App = () => {
 
   return (
     <div>
-      <Header course />
-      <Content parts={parts} exercises={exercises} />
-      <Total exercises={exercises} />
+      <Header course={course} />
+      <Content parts={parts}  />
+      <Total parts={parts} />
     </div>
   )
 }
